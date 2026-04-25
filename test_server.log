@@ -1,0 +1,32 @@
+21:39:43 │ voice_clone        │ INFO    │ ============================================================
+21:39:43 │ voice_clone        │ INFO    │   VOICE CLONE SYSTEM - Starting Up
+21:39:43 │ voice_clone        │ INFO    │   Optimized for i3 CPU / 4GB RAM
+21:39:43 │ voice_clone        │ INFO    │ ============================================================
+21:39:43 │ modules.utils      │ INFO    │ All directories ensured.
+21:39:43 │ voice_clone        │ INFO    │ Loading STT engine (Faster-Whisper tiny.en/int8)...
+21:39:49 │ modules.transcriber │ INFO    │ Loading Faster-Whisper model: tiny.en (device=cpu, compute_type=int8)
+21:39:52 │ modules.transcriber │ INFO    │ Faster-Whisper model loaded successfully.
+21:39:52 │ voice_clone        │ INFO    │ Initializing TTS engine (Piper ONNX)...
+21:39:52 │ modules.synthesizer │ INFO    │ Piper found at: /home/adarsh/voice_clone/venv/bin/piper
+21:39:52 │ modules.synthesizer │ INFO    │ Available Piper voices: en: en_US-lessac-medium
+21:39:52 │ voice_clone        │ INFO    │ Initializing voice cloning engine (XTTS via coqui-tts) in background...
+21:39:52 │ voice_clone        │ INFO    │ Startup complete. Memory usage: 716 MB
+21:39:52 │ voice_clone        │ INFO    │ ============================================================
+21:39:52 │ voice_clone        │ INFO    │ Starting Waitress server on http://0.0.0.0:5000
+Traceback (most recent call last):
+  File "/home/adarsh/voice_clone/app.py", line 535, in <module>
+    serve(app, host=config.HOST, port=config.PORT, threads=2)
+  File "/home/adarsh/voice_clone/venv/lib/python3.12/site-packages/waitress/__init__.py", line 13, in serve
+    server = _server(app, **kw)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/adarsh/voice_clone/venv/lib/python3.12/site-packages/waitress/server.py", line 78, in create_server
+    last_serv = TcpWSGIServer(
+                ^^^^^^^^^^^^^^
+  File "/home/adarsh/voice_clone/venv/lib/python3.12/site-packages/waitress/server.py", line 243, in __init__
+    self.bind_server_socket()
+  File "/home/adarsh/voice_clone/venv/lib/python3.12/site-packages/waitress/server.py", line 364, in bind_server_socket
+    self.bind(sockaddr)
+  File "/home/adarsh/voice_clone/venv/lib/python3.12/site-packages/waitress/wasyncore.py", line 374, in bind
+    return self.socket.bind(addr)
+           ^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 98] Address already in use

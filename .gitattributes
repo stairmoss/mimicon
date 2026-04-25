@@ -1,0 +1,16 @@
+/venv/lib/python3.12/site-packages/llvmlite/binding/libllvmlite.so filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcublasLt.so.13 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcufft.so.12 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcurand.so.10 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcusolver.so.12 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcusolverMg.so.12 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cu13/lib/libcusparse.so.12 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc.alt.so.13 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cu13/lib/libnvrtc.so.13 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_adv.so.9 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cudnn/lib/libcudnn_engines_precompiled.so.9 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/cusparselt/lib/libcusparseLt.so.0 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/nvidia/nccl/lib/libnccl.so.2 filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/torch/lib/libtorch_cuda.so filter=lfs diff=lfs merge=lfs -text
+/venv/lib/python3.12/site-packages/triton/_C/libtriton.so filter=lfs diff=lfs merge=lfs -text

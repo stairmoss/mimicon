@@ -1,0 +1,5 @@
+#!/bin/bash
+# Piper wrapper script - sets LD_LIBRARY_PATH to bundled libs
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export LD_LIBRARY_PATH="${SCRIPT_DIR}/piper_dist:${LD_LIBRARY_PATH}"
+exec "${SCRIPT_DIR}/piper_dist/piper" "$@"

@@ -1,0 +1,31 @@
+# Voice Clone System - Dependencies
+# Optimized for i3 CPU / 4GB RAM
+
+# ─── Core Server ─────────────────────────────────
+flask>=3.0.0
+waitress>=3.0.0
+
+# ─── STT: Faster-Whisper (CTranslate2) ──────────
+faster-whisper>=1.0.0
+
+# ─── Audio Processing (minimal) ─────────────────
+numpy>=1.24.0
+
+# ─── Voice cloning backend (OpenVoice) ──────────
+torch>=2.1.0
+coqui-tts>=0.27.0
+soundfile>=0.12.1
+transformers<5
+torchcodec>=0.6.0
+gTTS>=2.5.4
+
+# Note: Piper TTS is installed as a standalone binary, not a pip package.
+# Download from: https://github.com/rhasspy/piper/releases
+# Place the 'piper' binary in the models/ directory or add to PATH.
+#
+# Piper voice models (.onnx + .onnx.json) should be placed in models/:
+#   - en_US-lessac-medium.onnx       (English)
+#   - hi_IN-swara-medium.onnx        (Hindi)
+#   - ml-msc-medium.onnx             (Malayalam)
+#
+# Download models from: https://github.com/rhasspy/piper/blob/master/VOICES.md
