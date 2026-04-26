@@ -1,12 +1,12 @@
 {
-  "adarsh_20260425215250": {
-    "id": "adarsh_20260425215250",
-    "name": "adarsh",
+  "adarsh_20260426130524": {
+    "id": "adarsh_20260426130524",
+    "name": "Adarsh",
     "description": "",
-    "created": "2026-04-25T21:52:50.594339",
+    "created": "2026-04-26T13:05:24.411983",
     "clips_count": 1,
     "has_model": true,
-    "model_path": "/home/adarsh/voice_clone/voices/adarsh_20260425215250/model.json",
+    "model_path": "/media/adarsh/New Volume/voice_clone/voices/adarsh_20260426130524/model.json",
     "status": "trained"
   }
 }

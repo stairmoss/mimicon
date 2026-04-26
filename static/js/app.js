@@ -89,52 +89,37 @@
 
             if (!data.voices || data.voices.length === 0) {
                 list.innerHTML = `
-                    <div class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon">
-                            <path d="M12 2a3 3 0 00-3 3v5a3 3 0 006 0V5a3 3 0 00-3-3z"/>
-                            <path d="M19 10v2a7 7 0 01-14 0v-2"/>
-                        </svg>
-                        <p>No voice profiles yet. Create one above to start recording!</p>
+                    <div class="empty" id="voiceEmpty">
+                        <svg viewBox="0 0 20 20"><path d="M10 2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-5 8a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V19H9v-2.07A7 7 0 0 1 3 10h2z"/></svg>
+                        <p>No voice profiles yet.</p>
                     </div>`;
                 return;
             }
 
             list.innerHTML = data.voices.map(voice => {
                 const initial = voice.name.charAt(0).toUpperCase();
-                const statusClass = voice.has_model ? 'trained' : '';
-                const statusText = voice.has_model ? 'Trained' : 
-                    voice.clips_count > 0 ? `${voice.clips_count} clips` : 'New';
+                const statusClass = voice.has_model ? 'trained' : 'new';
+                const statusText = voice.has_model ? 'Trained' : 'New';
                 const isActive = voice.id === activeVoiceId;
 
                 return `
-                    <div class="voice-card ${isActive ? 'active' : ''}" 
-                         data-voice-id="${voice.id}" 
-                         onclick="window._selectVoice('${voice.id}')">
-                        <div class="voice-avatar">${initial}</div>
-                        <div class="voice-info">
-                            <div class="voice-name">${voice.name}</div>
-                            <div class="voice-meta">
-                                <span class="voice-status-badge ${statusClass}">${statusText}</span>
-                                <span>${voice.clips_count || 0} clips</span>
-                            </div>
-                        </div>
-                        <div class="voice-actions">
-                            <button class="btn-icon" onclick="event.stopPropagation(); window._selectVoice('${voice.id}')" title="Record clips">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="4"/>
-                                </svg>
-                            </button>
-                            <button class="btn-icon btn-danger" onclick="event.stopPropagation(); window._deleteVoice('${voice.id}', '${voice.name}')" title="Delete voice">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="3 6 5 6 21 6"/>
-                                    <path d="M19 6l-1 14H6L5 6"/>
-                                    <path d="M10 11v6M14 11v6M8 6V4h8v2"/>
-                                </svg>
-                            </button>
-                        </div>
+                    <div class="vi ${isActive ? 'sel' : ''}" data-voice-id="${voice.id}" onclick="window._selectVoice('${voice.id}')">
+                        <div class="vav">${initial}</div>
+                        <span class="vn">${voice.name}</span>
+                        <span class="v-badge ${statusClass}">${statusText}</span>
+                        <span class="vc">${voice.clips_count || 0} clip${voice.clips_count !== 1 ? 's' : ''}</span>
+                        <button class="btn b-re b-sm" style="padding:3px 7px;min-width:0;margin-left:auto;" onclick="event.stopPropagation(); window._deleteVoice('${voice.id}', '${voice.name}')" title="Delete voice">
+                            <svg viewBox="0 0 20 20" style="width:10px;height:10px;"><path fill-rule="evenodd" d="M9 2a1 1 0 0 0-.894.553L7.382 4H4a1 1 0 0 0 0 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6a1 1 0 0 0 0-2h-3.382l-.724-1.447A1 1 0 0 0 11 2H9zm-1 6a1 1 0 1 1 2 0v4a1 1 0 1 1-2 0V8zm4 0a1 1 0 1 1 2 0v4a1 1 0 1 1-2 0V8z" clip-rule="evenodd"/></svg>
+                        </button>
                     </div>
                 `;
             }).join('');
+
+            // Also update the sidebar model list
+            const sbv = document.getElementById('sbv');
+            if (sbv) {
+                sbv.innerHTML = data.voices.map(v => `<div class="svi"><span class="svi-dot"></span>${v.name}</div>`).join('');
+            }
 
         } catch (err) {
             UI.toast(`Failed to load voices: ${err.message}`, 'error');
@@ -156,7 +141,7 @@
                 document.getElementById('activeVoiceName').textContent = 
                     `Recording for: ${data.voice.name}`;
                 document.getElementById('activeVoiceClipCount').textContent =
-                    `${data.voice.clips_count || 0} clips recorded`;
+                    `${data.voice.clips_count || 0} clips`;
 
                 renderClipsList(data.clips, voiceId);
             }
@@ -165,8 +150,8 @@
         }
 
         // Highlight the active card
-        document.querySelectorAll('.voice-card').forEach(card => {
-            card.classList.toggle('active', card.dataset.voiceId === voiceId);
+        document.querySelectorAll('.vi').forEach(card => {
+            card.classList.toggle('sel', card.dataset.voiceId === voiceId);
         });
     }
 
@@ -208,13 +193,13 @@
         }
 
         list.innerHTML = clips.map(clip => `
-            <div class="clip-item">
-                <span class="clip-num">${clip.filename}</span>
-                <span class="clip-transcript">${clip.transcript || '—'}</span>
-                <button class="clip-play-btn" onclick="window._playClip('${voiceId}', '${clip.filename}')" title="Play clip">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <div class="cli">
+                <span class="cn">${index + 1}</span>
+                <span class="ct">${clip.transcript || 'Clip'}</span>
+                <span class="cd">${(clip.size_kb || 0)} KB</span>
+                <button class="cpl" onclick="window._playClip('${voiceId}', '${clip.filename}')" title="Play clip">
+                    <svg viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11V15.89a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84z"/></svg>
                 </button>
-                <span class="clip-size">${clip.size_kb} KB</span>
             </div>
         `).join('');
     }
@@ -232,7 +217,7 @@
         document.getElementById('btnCloseRecorder').addEventListener('click', () => {
             activeVoiceId = null;
             UI.hide('voiceRecorderPanel');
-            document.querySelectorAll('.voice-card').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.vi').forEach(c => c.classList.remove('sel'));
         });
 
         // Train Voice button
@@ -271,13 +256,13 @@
                     UI.toast(result.error, 'error');
                     return;
                 }
-                btnRecord.classList.add('recording');
+                btnRecord.classList.add('rec');
                 timerEl.classList.add('recording');
                 UI.toast('Recording... Speak now!', 'info', 2000);
 
             } else {
                 // Stop recording & save to voice profile
-                btnRecord.classList.remove('recording');
+                btnRecord.classList.remove('rec');
                 timerEl.classList.remove('recording');
 
                 const blob = await recorder.stop();
@@ -316,7 +301,7 @@
 
                 // Update clip count display
                 document.getElementById('activeVoiceClipCount').textContent =
-                    `${data.clips_count} clips recorded`;
+                    `${data.clips_count} clips`;
 
                 // Reload clips list for this voice
                 const detailResp = await fetch(`/api/voices/${activeVoiceId}`);
@@ -476,15 +461,15 @@
                     UI.toast(result.error, 'error');
                     return;
                 }
-                btnPipeline.classList.add('recording');
-                btnPipeline.innerHTML = '<div class="record-icon small"></div> Stop & Process';
+                btnPipeline.classList.add('rec');
+                btnPipeline.innerHTML = '<div class="dot"></div> Stop & Process';
                 UI.resetPipelineSteps();
                 UI.setPipelineStep(1, 'active', 'Recording...');
                 UI.hide('pipelineResult');
 
             } else {
-                btnPipeline.classList.remove('recording');
-                btnPipeline.innerHTML = '<div class="record-icon small"></div> Start Pipeline';
+                btnPipeline.classList.remove('rec');
+                btnPipeline.innerHTML = '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4" fill="currentColor"/></svg> Start Pipeline';
                 btnPipeline.disabled = true;
 
                 UI.setPipelineStep(1, 'done');
@@ -559,12 +544,15 @@
             const data = await resp.json();
 
             const statusEl = document.getElementById('systemStatus');
-            if (data.status === 'ok') {
+            if (statusEl && data.status === 'ok') {
                 const memText = data.memory_mb !== 'N/A' ? ` • ${data.memory_mb} MB` : '';
                 statusEl.innerHTML = `
-                    <div class="status-dot"></div>
+                    <div class="sdot"></div>
                     <span>System Ready${memText}</span>
                 `;
+            } else if (data.status === 'ok') {
+                const memText = data.memory_mb !== 'N/A' ? ` • ${data.memory_mb} MB` : '';
+                UI.setStatus(`System Ready${memText}`);
             }
         } catch (err) {
             console.warn('Could not load system status:', err);

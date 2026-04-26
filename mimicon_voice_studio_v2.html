@@ -1,0 +1,354 @@
+
+<style>
+  .mk { font-family: -apple-system, 'Inter', sans-serif; font-size: 13px; line-height: 1.5; }
+  .mk.dark { --bg:#0a0a0f;--bg2:#111118;--bg3:#1a1a24;--bg4:#22222f;--bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);--t:#f0f0f5;--t2:#8888a8;--t3:#44445a;--ac:#3b82f6;--acg:rgba(59,130,246,0.14);--acb:rgba(59,130,246,0.3);--gr:#22c55e;--gr2:rgba(34,197,94,0.12);--re:#ef4444; }
+  .mk.light { --bg:#f4f4f8;--bg2:#ffffff;--bg3:#f0f0f5;--bg4:#e6e6ef;--bd:rgba(0,0,0,0.08);--bd2:rgba(0,0,0,0.15);--t:#0d0d1a;--t2:#4a4a6a;--t3:#9090b0;--ac:#2563eb;--acg:rgba(37,99,235,0.08);--acb:rgba(37,99,235,0.22);--gr:#16a34a;--gr2:rgba(22,163,74,0.1);--re:#dc2626; }
+  .mk * { box-sizing: border-box; margin: 0; padding: 0; }
+  .mk { background: var(--bg); color: var(--t); }
+
+  .hdr { display:flex;align-items:center;justify-content:space-between;padding:0 18px;height:50px;background:var(--bg2);border-bottom:1px solid var(--bd); }
+  .logo { display:flex;align-items:center;gap:9px; }
+  .lmark { width:28px;height:28px;border-radius:7px;background:var(--ac);display:grid;place-items:center; }
+  .lmark svg { width:13px;height:13px;fill:#fff; }
+  .lname { font-size:14px;font-weight:600;letter-spacing:-0.02em;color:var(--t); }
+  .lname b { color:var(--ac);font-weight:600; }
+  .hdr-r { display:flex;align-items:center;gap:7px; }
+  .spill { display:flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;background:var(--bg3);border:1px solid var(--bd);font-size:11px;color:var(--t2); }
+  .sdot { width:6px;height:6px;border-radius:50%;background:var(--gr);box-shadow:0 0 5px var(--gr);animation:bk 2s infinite; }
+  @keyframes bk{0%,100%{opacity:1}50%{opacity:.3}}
+  .tbtn { width:28px;height:28px;border-radius:6px;border:1px solid var(--bd2);background:var(--bg3);cursor:pointer;display:grid;place-items:center;color:var(--t2);transition:all .13s; }
+  .tbtn:hover { background:var(--bg4);color:var(--t); }
+  .tbtn svg { width:13px;height:13px;fill:currentColor; }
+
+  .lay { display:flex;min-height:560px; }
+  .sb { width:190px;background:var(--bg2);border-right:1px solid var(--bd);padding:10px 8px;display:flex;flex-direction:column;gap:2px; }
+  .ni { display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;cursor:pointer;color:var(--t2);font-size:12px;transition:all .12s;border:1px solid transparent; }
+  .ni:hover { background:var(--bg3);color:var(--t); }
+  .ni.on { background:var(--acg);color:var(--ac);border-color:var(--acb); }
+  .ni svg { width:13px;height:13px;fill:currentColor;flex-shrink:0; }
+  .nsep { height:1px;background:var(--bd);margin:5px 2px; }
+  .slabel { font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;padding:5px 9px 4px; }
+  .svi { font-size:11px;color:var(--t2);padding:3px 9px;display:flex;align-items:center;gap:5px; }
+  .svi-dot { width:5px;height:5px;border-radius:50%;background:var(--ac);flex-shrink:0; }
+
+  .cnt { flex:1;overflow-y:auto;padding:18px; }
+  .pan { display:none; }
+  .pan.on { display:block; }
+  .ptitle { font-size:16px;font-weight:600;letter-spacing:-0.02em;color:var(--t);margin-bottom:3px; }
+  .psub { font-size:11px;color:var(--t3);margin-bottom:16px; }
+
+  .card { background:var(--bg2);border:1px solid var(--bd);border-radius:10px;margin-bottom:12px;overflow:hidden; }
+  .ch { padding:12px 14px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between; }
+  .cht { font-size:12px;font-weight:500;color:var(--t); }
+  .chs { font-size:11px;color:var(--t3);margin-top:1px; }
+  .cb { padding:14px; }
+
+  .field { margin-bottom:11px; }
+  .lbl { font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:4px; }
+  .mk input,.mk select,.mk textarea { width:100%;background:var(--bg);border:1px solid var(--bd2);border-radius:7px;color:var(--t);font-family:inherit;font-size:12px;padding:7px 10px;outline:none;transition:border .12s; }
+  .mk input::placeholder,.mk textarea::placeholder { color:var(--t3); }
+  .mk input:focus,.mk select:focus,.mk textarea:focus { border-color:var(--ac); }
+  .mk textarea { resize:none;min-height:80px;line-height:1.6; }
+  .mk select { appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:24px;cursor:pointer; }
+  .r2 { display:grid;grid-template-columns:1fr 1fr;gap:10px; }
+  .irow { display:flex;gap:7px; }
+  .irow input { flex:1; }
+
+  .btn { display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:7px;border:1px solid var(--bd2);background:var(--bg3);color:var(--t2);font-family:inherit;font-size:11px;cursor:pointer;transition:all .12s;white-space:nowrap; }
+  .btn svg { width:11px;height:11px;fill:currentColor; }
+  .btn:hover { background:var(--bg4);color:var(--t); }
+  .b-bl { background:var(--acg);color:var(--ac);border-color:var(--acb); }
+  .b-bl:hover { background:rgba(59,130,246,.2);border-color:var(--ac); }
+  .b-bl.fw { width:100%;justify-content:center;padding:8px; }
+  .b-sm { padding:4px 9px;font-size:11px; }
+  .b-re { background:rgba(239,68,68,.08);color:var(--re);border-color:rgba(239,68,68,.22); }
+  .b-re:hover { background:rgba(239,68,68,.15); }
+  .b-gr { background:var(--gr2);color:var(--gr);border-color:rgba(34,197,94,.22); }
+
+  .vi { display:flex;align-items:center;gap:9px;padding:9px 11px;background:var(--bg);border:1px solid var(--bd);border-radius:7px;cursor:pointer;transition:all .12s;margin-bottom:5px; }
+  .vi:hover { border-color:var(--bd2);background:var(--bg3); }
+  .vi.sel { border-color:var(--ac);background:var(--acg); }
+  .vav { width:28px;height:28px;border-radius:7px;background:var(--acg);border:1px solid var(--acb);display:grid;place-items:center;flex-shrink:0; }
+  .vav svg { width:12px;height:12px;fill:var(--ac); }
+  .vn { flex:1;font-size:12px;color:var(--t); }
+  .vc { font-size:10px;color:var(--t3); }
+  .empty { display:flex;flex-direction:column;align-items:center;gap:8px;padding:36px 16px;text-align:center; }
+  .empty svg { width:32px;height:32px;fill:var(--t3);opacity:.3; }
+  .empty p { font-size:11px;color:var(--t3); }
+
+  .reca { padding:20px 14px;display:flex;flex-direction:column;align-items:center;gap:12px;border-bottom:1px solid var(--bd); }
+  canvas.wv { width:100%;height:56px;background:var(--bg);border:1px solid var(--bd);border-radius:7px;display:block; }
+  .timer { font-size:26px;font-weight:700;letter-spacing:.1em;color:var(--t);font-variant-numeric:tabular-nums; }
+  .rbtn { width:52px;height:52px;border-radius:50%;border:2px solid var(--bd2);background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:all .18s; }
+  .rbtn .dot { width:17px;height:17px;border-radius:50%;background:var(--re);transition:all .18s; }
+  .rbtn:hover { border-color:var(--re); }
+  .rbtn.rec { border-color:var(--re);box-shadow:0 0 0 5px rgba(239,68,68,.1); }
+  .rbtn.rec .dot { border-radius:3px;transform:scale(.7); }
+  .rhint { font-size:10px;color:var(--t3);text-align:center; }
+  .clh { font-size:10px;font-weight:500;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;padding:12px 14px 8px; }
+  .cli { display:flex;align-items:center;gap:7px;padding:7px 9px;background:var(--bg);border:1px solid var(--bd);border-radius:6px;margin:0 14px 5px; }
+  .cn { font-size:10px;color:var(--t3);width:14px;text-align:right; }
+  .ct { flex:1;font-size:11px;color:var(--t2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
+  .cd { font-size:10px;color:var(--t3); }
+  .cpl,.cdl { background:none;border:none;cursor:pointer;padding:2px;border-radius:4px;display:grid;place-items:center;color:var(--t3);transition:all .1s; }
+  .cpl:hover { color:var(--ac);background:var(--acg); }
+  .cdl:hover { color:var(--re);background:rgba(239,68,68,.1); }
+  .cpl svg,.cdl svg { width:10px;height:10px;fill:currentColor; }
+
+  .steps { display:flex;align-items:flex-start;gap:0;margin-bottom:18px; }
+  .step { flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px; }
+  .sn { width:30px;height:30px;border-radius:50%;background:var(--bg3);border:2px solid var(--bd2);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--t3);transition:all .25s; }
+  .step.act .sn { background:var(--acg);border-color:var(--ac);color:var(--ac); }
+  .step.dn .sn { background:var(--gr2);border-color:var(--gr);color:var(--gr); }
+  .stit { font-size:11px;color:var(--t);font-weight:500; }
+  .sdsc { font-size:10px;color:var(--t3);line-height:1.5; }
+  .spx { font-size:10px;padding:2px 7px;border-radius:10px;background:var(--bg3);color:var(--t3);border:1px solid var(--bd);transition:all .25s; }
+  .step.act .spx { background:var(--acg);color:var(--ac);border-color:var(--acb); }
+  .step.dn .spx { background:var(--gr2);color:var(--gr);border-color:rgba(34,197,94,.22); }
+  .conn { flex:0 0 28px;height:1px;background:var(--bd2);margin-top:14px; }
+
+  .rc { background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:12px;margin-top:12px; }
+  .rh { display:flex;align-items:center;gap:7px;margin-bottom:9px; }
+  .badge { font-size:10px;padding:2px 7px;border-radius:20px;font-weight:500; }
+  .bg-g { background:var(--gr2);color:var(--gr);border:1px solid rgba(34,197,94,.22); }
+  .rfn { font-size:10px;color:var(--t3); }
+  audio { width:100%;margin-bottom:8px;accent-color:var(--ac); }
+  .ra { display:flex;gap:5px; }
+  .ctr { font-size:10px;color:var(--t3);text-align:right;margin-top:3px; }
+
+  #tc { position:absolute;bottom:14px;right:14px;z-index:99;display:flex;flex-direction:column;gap:5px;pointer-events:none; }
+  .toast { display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:7px;background:var(--bg2);border:1px solid var(--bd2);font-size:11px;color:var(--t);pointer-events:all;animation:tin .2s ease both;min-width:180px; }
+  .toast svg { width:12px;height:12px;fill:currentColor;flex-shrink:0; }
+  .tok { color:var(--gr); } .ter { color:var(--re); } .tinf { color:var(--ac); }
+  .toast.rem { animation:tout .18s ease both; }
+  @keyframes tin{from{opacity:0;transform:translateY(5px)}}
+  @keyframes tout{to{opacity:0;transform:translateY(5px)}}
+</style>
+
+<div class="mk dark" id="app" style="position:relative;border-radius:10px;overflow:hidden;">
+  <header class="hdr">
+    <div class="logo">
+      <div class="lmark"><svg viewBox="0 0 20 20"><path d="M10 2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-5 8a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V19H9v-2.07A7 7 0 0 1 3 10h2z"/></svg></div>
+      <span class="lname">Mimi<b>con</b></span>
+    </div>
+    <div class="hdr-r">
+      <div class="spill"><div class="sdot"></div><span id="sl">System Ready</span></div>
+      <button class="tbtn" onclick="toggleTheme()" title="Toggle light/dark">
+        <svg id="thico" viewBox="0 0 20 20"><path d="M10 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm4 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm-.464 4.95l.707.707a1 1 0 0 0 1.414-1.414l-.707-.707a1 1 0 0 0-1.414 1.414zm2.12-10.607a1 1 0 0 1 0 1.414l-.706.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM17 11h1a1 1 0 1 1 0-2h-1a1 1 0 1 1 0 2zm-7 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zM5.05 6.464A1 1 0 1 0 6.465 5.05l-.708-.707a1 1 0 0 0-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 0 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 1.414zM4 11H3a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="lay">
+    <nav class="sb">
+      <div class="ni on" data-tab="vp" onclick="sw(this)">
+        <svg viewBox="0 0 20 20"><path d="M10 2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-5 8a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V19H9v-2.07A7 7 0 0 1 3 10h2z"/></svg>
+        My Voices
+      </div>
+      <div class="ni" data-tab="sp" onclick="sw(this)">
+        <svg viewBox="0 0 20 20"><path d="M18 3a1 1 0 0 0-1.196-.98l-10 2A1 1 0 0 0 6 5v9.114A4.369 4.369 0 0 0 5 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0 0 15 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"/></svg>
+        Synthesizer
+      </div>
+      <div class="ni" data-tab="pp" onclick="sw(this)">
+        <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.22l.123.489.804.804A1 1 0 0 1 13 17H7a1 1 0 0 1-.707-1.707l.804-.804L7.22 14H5a2 2 0 0 1-2-2V5zm5.771 7H11.23l-.543 2.172-.01.039-.012.046L10.32 17H9.68l-.345-1.743-.012-.046-.01-.039L8.77 12z" clip-rule="evenodd"/></svg>
+        Pipeline
+      </div>
+      <div class="nsep"></div>
+      <div class="slabel">Voice Models</div>
+      <div id="sbv"><div style="font-size:11px;color:var(--t3);padding:0 9px;">No models yet</div></div>
+    </nav>
+
+    <div class="cnt">
+
+      <div class="pan on" id="vp">
+        <div class="ptitle">My Voices</div>
+        <div class="psub">Create profiles and record samples to build voice models.</div>
+        <div class="card">
+          <div class="ch"><span class="cht">New Voice Profile</span></div>
+          <div class="cb">
+            <div class="irow">
+              <input id="vni" type="text" placeholder="Voice name..." maxlength="48"/>
+              <button class="btn b-bl" onclick="cV()">
+                <svg viewBox="0 0 20 20"><path d="M10 5a1 1 0 0 1 1 1v3h3a1 1 0 1 1 0 2h-3v3a1 1 0 1 1-2 0v-3H6a1 1 0 1 1 0-2h3V6a1 1 0 0 1 1-1z"/></svg>
+                Create
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="ch"><span class="cht">Voice Profiles</span></div>
+          <div id="vlw">
+            <div class="empty" id="ve">
+              <svg viewBox="0 0 20 20"><path d="M10 2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-5 8a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V19H9v-2.07A7 7 0 0 1 3 10h2z"/></svg>
+              <p>No voice profiles yet.</p>
+            </div>
+            <div style="padding:12px;" id="vi" style="display:none"></div>
+          </div>
+        </div>
+        <div class="card" id="rp" style="display:none">
+          <div class="ch">
+            <div><div class="cht" id="rt">Recording for —</div><div class="chs" id="rs">0 clips</div></div>
+            <div style="display:flex;gap:5px;">
+              <button class="btn b-gr b-sm" onclick="bM()">
+                <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0 1 12 2v5h4a1 1 0 0 1 .82 1.573l-7 10A1 1 0 0 1 8 18v-5H4a1 1 0 0 1-.82-1.573l7-10a1 1 0 0 1 1.12-.38z" clip-rule="evenodd"/></svg>
+                Build Model
+              </button>
+              <button class="btn b-sm" onclick="cR()">
+                <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 0 1 1.414 0L10 8.586l4.293-4.293a1 1 0 1 1 1.414 1.414L11.414 10l4.293 4.293a1 1 0 0 1-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 0 1-1.414-1.414L8.586 10 4.293 5.707a1 1 0 0 1 0-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="reca">
+            <canvas class="wv" id="wv"></canvas>
+            <div class="timer" id="tim">00:00</div>
+            <button class="rbtn" id="rb" onclick="tR()"><div class="dot"></div></button>
+            <div class="rhint">Click to record · click again to save</div>
+          </div>
+          <div class="clh">Recorded Clips</div>
+          <div id="cl" style="padding-bottom:10px;"><div style="font-size:11px;color:var(--t3);text-align:center;padding:12px;">No clips yet.</div></div>
+        </div>
+      </div>
+
+      <div class="pan" id="sp">
+        <div class="ptitle">Synthesizer</div>
+        <div class="psub">Convert text to speech using your cloned voice models.</div>
+        <div class="card">
+          <div class="ch"><span class="cht">Generate Speech</span></div>
+          <div class="cb">
+            <div class="field">
+              <label class="lbl">Text to Speak</label>
+              <textarea id="stxt" maxlength="5000" placeholder="Enter text to synthesize..." oninput="document.getElementById('cc').textContent=this.value.length"></textarea>
+              <div class="ctr"><span id="cc">0</span> / 5000</div>
+            </div>
+            <div class="r2">
+              <div class="field" style="margin:0"><label class="lbl">Language</label>
+                <select id="slng"><option value="en">English</option><option value="hi">Hindi</option><option value="ml">Malayalam</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="kn">Kannada</option></select>
+              </div>
+              <div class="field" style="margin:0"><label class="lbl">Voice Model</label>
+                <select id="vm"><option value="default">Default Piper Voice</option></select>
+              </div>
+            </div>
+            <div style="height:12px"></div>
+            <button class="btn b-bl fw" onclick="gV()">
+              <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.555 7.168A1 1 0 0 0 8 8v4a1 1 0 0 0 1.555.832l3-2a1 1 0 0 0 0-1.664l-3-2z" clip-rule="evenodd"/></svg>
+              Generate Voice
+            </button>
+            <div id="sr" style="display:none">
+              <div class="rc">
+                <div class="rh"><span class="badge bg-g">Generated</span><span class="rfn">mimicon_output.wav</span></div>
+                <audio controls id="sau"></audio>
+                <div class="ra"><a class="btn b-sm" download="output.wav"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm3.293-7.707a1 1 0 0 1 1.414 0L9 10.586V3a1 1 0 1 1 2 0v7.586l1.293-1.293a1 1 0 1 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 0 1 0-1.414z" clip-rule="evenodd"/></svg>Download WAV</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pan" id="pp">
+        <div class="ptitle">Pipeline</div>
+        <div class="psub">Record → Transcribe → Synthesize in one automated step.</div>
+        <div class="card">
+          <div class="ch"><span class="cht">Full Pipeline</span></div>
+          <div class="cb">
+            <div class="steps">
+              <div class="step" id="ps1"><div class="sn">1</div><div class="stit">Record</div><div class="sdsc">Mic input</div><div class="spx" id="pst1">Waiting</div></div>
+              <div class="conn"></div>
+              <div class="step" id="ps2"><div class="sn">2</div><div class="stit">Transcribe</div><div class="sdsc">Whisper<br>tiny.en</div><div class="spx" id="pst2">Waiting</div></div>
+              <div class="conn"></div>
+              <div class="step" id="ps3"><div class="sn">3</div><div class="stit">Synthesize</div><div class="sdsc">Piper TTS<br>ONNX</div><div class="spx" id="pst3">Waiting</div></div>
+            </div>
+            <div style="display:flex;gap:9px;align-items:flex-end;margin-bottom:12px;">
+              <div class="field" style="flex:0 0 160px;margin:0"><label class="lbl">Output Language</label>
+                <select id="pl"><option value="en">English</option><option value="hi">Hindi</option><option value="ml">Malayalam</option><option value="ta">Tamil</option></select>
+              </div>
+              <button class="btn b-bl" onclick="sPipe()">
+                <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4" fill="currentColor"/></svg>
+                Start Pipeline
+              </button>
+            </div>
+            <div id="pr" style="display:none">
+              <div class="rc">
+                <div class="rh"><span class="badge bg-g">Pipeline Complete</span></div>
+                <div style="padding:7px 0;border-bottom:1px solid var(--bd);margin-bottom:9px;font-size:11px;color:var(--t2);">
+                  <span style="color:var(--t3);">Transcript: </span><span id="ptr">—</span>
+                </div>
+                <audio controls id="pau"></audio>
+                <div class="ra"><a class="btn b-sm" download="pipeline_output.wav"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm3.293-7.707a1 1 0 0 1 1.414 0L9 10.586V3a1 1 0 1 1 2 0v7.586l1.293-1.293a1 1 0 1 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 0 1 0-1.414z" clip-rule="evenodd"/></svg>Download WAV</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div id="tc"></div>
+</div>
+
+<script>
+let isDark=true;
+function toggleTheme(){
+  isDark=!isDark;
+  const app=document.getElementById('app');
+  app.classList.toggle('dark',isDark);
+  app.classList.toggle('light',!isDark);
+}
+function sw(el){
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  document.querySelectorAll('.pan').forEach(p=>p.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById(el.dataset.tab).classList.add('on');
+}
+function toast(msg,type='info'){
+  const ic={ok:'<svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm3.707-9.293a1 1 0 0 0-1.414-1.414L9 10.586 7.707 9.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z" clip-rule="evenodd"/></svg>',er:'<svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM8.707 7.293a1 1 0 0 0-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 1 0 1.414 1.414L10 11.414l1.293 1.293a1 1 0 0 0 1.414-1.414L11.414 10l1.293-1.293a1 1 0 0 0-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>',in:'<svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm-1 9a1 1 0 0 1-1-1v-4a1 1 0 1 1 2 0v4a1 1 0 0 1-1 1z" clip-rule="evenodd"/></svg>'};
+  const tm={success:'ok',error:'er',info:'in'};
+  const k=tm[type]||'in';
+  const el=document.createElement('div');
+  el.className=`toast t${k}`;
+  el.innerHTML=(ic[k]||'')+`<span style="color:var(--t)">${msg}</span>`;
+  document.getElementById('tc').appendChild(el);
+  setTimeout(()=>{el.classList.add('rem');setTimeout(()=>el.remove(),200);},3000);
+}
+let voices=[],selV=null;
+function cV(){
+  const n=document.getElementById('vni').value.trim();
+  if(!n){toast('Enter a voice name.','error');return;}
+  if(voices.find(v=>v.name.toLowerCase()===n.toLowerCase())){toast('Name already exists.','error');return;}
+  const v={id:Date.now(),name:n,clips:[]};
+  voices.push(v);
+  document.getElementById('vni').value='';
+  const o=document.createElement('option');o.value=v.id;o.textContent=n;o.dataset.vid=v.id;
+  document.getElementById('vm').appendChild(o);
+  rV();selVoice(v.id);toast(`"${n}" created.`,'success');
+}
+function rV(){
+  const wi=document.getElementById('vi'),we=document.getElementById('ve'),sbv=document.getElementById('sbv');
+  if(!voices.length){we.style.display='flex';wi.style.display='none';sbv.innerHTML='<div style="font-size:11px;color:var(--t3);padding:0 9px;">No models yet</div>';return;}
+  we.style.display='none';wi.style.display='block';
+  wi.innerHTML=voices.map(v=>`<div class="vi ${selV?.id===v.id?'sel':''}" onclick="selVoice(${v.id})">
+    <div class="vav"><svg viewBox="0 0 20 20"><path d="M10 2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-5 8a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V19H9v-2.07A7 7 0 0 1 3 10h2z"/></svg></div>
+    <span class="vn">${v.name}</span><span class="vc">${v.clips.length} clip${v.clips.length!==1?'s':''}</span>
+    <button class="btn b-re b-sm" style="padding:3px 7px;min-width:0;" onclick="event.stopPropagation();dV(${v.id})"><svg viewBox="0 0 20 20" style="width:10px;height:10px;"><path fill-rule="evenodd" d="M9 2a1 1 0 0 0-.894.553L7.382 4H4a1 1 0 0 0 0 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6a1 1 0 0 0 0-2h-3.382l-.724-1.447A1 1 0 0 0 11 2H9zm-1 6a1 1 0 1 1 2 0v4a1 1 0 1 1-2 0V8zm4 0a1 1 0 1 1 2 0v4a1 1 0 1 1-2 0V8z" clip-rule="evenodd"/></svg></button>
+  </div>`).join('');
+  sbv.innerHTML=voices.map(v=>`<div class="svi"><span class="svi-dot"></span>${v.name}</div>`).join('');
+}
+function dV(id){voices=voices.filter(v=>v.id!==id);if(selV?.id===id){selV=null;document.getElementById('rp').style.display='none';}document.querySelectorAll(`#vm option[data-vid="${id}"]`).forEach(o=>o.remove());rV();toast('Voice deleted.','info');}
+function selVoice(id){selV=voices.find(v=>v.id===id);rV();oR();}
+let mr,ac=[],isR=false,tiv,secs=0,aCtx,anal,src2,af;
+function oR(){if(!selV)return;document.getElementById('rp').style.display='block';document.getElementById('rt').textContent='Recording for: '+selV.name;rC();uS();}
+function cR(){sWv();document.getElementById('rp').style.display='none';selV=null;rV();}
+function uS(){const n=selV?.clips.length||0;document.getElementById('rs').textContent=n+' clip'+(n!==1?'s':'');}
+async function tR(){if(!isR)await sRec();else stR();}
+async function sRec(){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});aCtx=new AudioContext();anal=aCtx.createAnalyser();anal.fftSize=256;src2=aCtx.createMediaStreamSource(s);src2.connect(anal);dWv();mr=new MediaRecorder(s);ac=[];mr.ondataavailable=e=>ac.push(e.data);mr.onstop=svC;mr.start();isR=true;secs=0;document.getElementById('rb').classList.add('rec');document.getElementById('tim').textContent='00:00';tiv=setInterval(()=>{secs++;const m=String(Math.floor(secs/60)).padStart(2,'0'),s=String(secs%60).padStart(2,'0');document.getElementById('tim').textContent=m+':'+s;},1000);}catch(e){toast('Microphone access denied.','error');}}
+function stR(){if(mr&&mr.state!=='inactive')mr.stop();mr?.stream?.getTracks().forEach(t=>t.stop());clearInterval(tiv);isR=false;document.getElementById('rb').classList.remove('rec');sWv();}
+function svC(){const b=new Blob(ac,{type:'audio/webm'}),url=URL.createObjectURL(b);selV.clips.push({id:Date.now(),url,duration:secs,transcript:'Clip '+(selV.clips.length+1)});uS();rC();rV();toast('Clip saved!','success');}
+function rC(){const cl=document.getElementById('cl'),cs=selV?.clips||[];if(!cs.length){cl.innerHTML='<div style="font-size:11px;color:var(--t3);text-align:center;padding:12px;">No clips yet.</div>';return;}cl.innerHTML=cs.map((c,i)=>`<div class="cli"><span class="cn">${i+1}</span><span class="ct">${c.transcript}</span><span class="cd">${fmt(c.duration)}</span><button class="cpl" onclick="new Audio('${c.url}').play()"><svg viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 0 0 4 4.11V15.89a1.5 1.5 0 0 0 2.3 1.269l9.344-5.89a1.5 1.5 0 0 0 0-2.538L6.3 2.84z"/></svg></button><button class="cdl" onclick="dC(${c.id})"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9 2a1 1 0 0 0-.894.553L7.382 4H4a1 1 0 0 0 0 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6a1 1 0 0 0 0-2h-3.382l-.724-1.447A1 1 0 0 0 11 2H9zm-1 6a1 1 0 1 1 2 0v4a1 1 0 1 1-2 0V8zm4 0a1 1 0 1 1 2 0v4a1 1 0 1 1-2 0V8z" clip-rule="evenodd"/></svg></button></div>`).join('');}
+function dC(id){selV.clips=selV.clips.filter(c=>c.id!==id);uS();rC();rV();}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function dWv(){const cv=document.getElementById('wv'),c=cv.getContext('2d');cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;const buf=new Uint8Array(anal.frequencyBinCount);function d(){af=requestAnimationFrame(d);anal.getByteTimeDomainData(buf);c.clearRect(0,0,cv.width,cv.height);c.strokeStyle='#3b82f6';c.lineWidth=1.5;c.beginPath();const sw=cv.width/buf.length;let x=0;for(let i=0;i<buf.length;i++){const v=buf[i]/128,y=v*cv.height/2;i===0?c.moveTo(x,y):c.lineTo(x,y);x+=sw;}c.stroke();}d();}
+function sWv(){cancelAnimationFrame(af);if(aCtx){aCtx.close();aCtx=null;}const cv=document.getElementById('wv');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);}
+function bM(){if(!selV)return;if(selV.clips.length<3){toast('Need at least 3 clips.','error');return;}toast('Building model...','info');setTimeout(()=>toast(`Model for "${selV.name}" built!`,'success'),2000);}
+function gV(){const t=document.getElementById('stxt').value.trim();if(!t){toast('Enter text to synthesize.','error');return;}document.getElementById('sl').textContent='Generating...';setTimeout(()=>{document.getElementById('sl').textContent='System Ready';document.getElementById('sr').style.display='block';toast('Voice generated!','success');},1800);}
+function sPS(n,s){document.getElementById('ps'+n).className='step '+(s==='active'?'act':s==='done'?'dn':'');document.getElementById('pst'+n).textContent=s==='active'?'Running...':s==='done'?'Done':'Waiting';}
+function sPipe(){[1,2,3].forEach(n=>sPS(n,''));document.getElementById('pr').style.display='none';document.getElementById('sl').textContent='Pipeline running...';sPS(1,'active');setTimeout(()=>{sPS(1,'done');sPS(2,'active');setTimeout(()=>{sPS(2,'done');sPS(3,'active');setTimeout(()=>{sPS(3,'done');document.getElementById('sl').textContent='System Ready';document.getElementById('ptr').textContent='The future of voice is open source.';document.getElementById('pr').style.display='block';toast('Pipeline complete!','success');},1600);},1400);},1200);}
+</script>

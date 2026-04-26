@@ -3,306 +3,208 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Voice Clone System - Record, clone, and synthesize voices with AI">
-    <title>Voice Clone — AI Voice Studio</title>
+    <meta name="description" content="Mimicon Voice Studio - Clone and synthesize voices with AI">
+    <title>Mimicon — Voice Studio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
-    <!-- ═══ Ambient Background ═══ -->
-    <div class="ambient-bg">
-        <div class="orb orb-1"></div>
-        <div class="orb orb-2"></div>
-        <div class="orb orb-3"></div>
+<div class="mk dark" id="app">
+
+  <!-- ═══ Header ═══ -->
+  <header class="hdr">
+    <div class="logo">
+      <div class="lmark"><svg viewBox="0 0 20 20"><path d="M10 2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-5 8a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V19H9v-2.07A7 7 0 0 1 3 10h2z"/></svg></div>
+      <span class="lname">Mimi<b>con</b></span>
     </div>
-
-    <!-- ═══ Header ═══ -->
-    <header class="app-header">
-        <div class="header-content">
-            <div class="logo-group">
-                <div class="logo-icon">
-                    <svg viewBox="0 0 40 40" fill="none">
-                        <circle cx="20" cy="20" r="18" stroke="url(#grad1)" stroke-width="2.5" opacity="0.6"/>
-                        <path d="M14 26V14l6 4-6 4zM20 26V14l6 4-6 4z" fill="url(#grad1)"/>
-                        <defs>
-                            <linearGradient id="grad1" x1="0" y1="0" x2="40" y2="40">
-                                <stop offset="0%" stop-color="#a78bfa"/>
-                                <stop offset="100%" stop-color="#06b6d4"/>
-                            </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="logo-text">Voice Clone</h1>
-                    <span class="logo-tag">AI Voice Studio • i3 Optimized</span>
-                </div>
-            </div>
-            <div class="header-status" id="systemStatus">
-                <div class="status-dot"></div>
-                <span>System Ready</span>
-            </div>
-        </div>
-    </header>
-
-    <!-- ═══ Main Content ═══ -->
-    <main class="main-container">
-
-        <!-- ─── Tab Navigation ─── -->
-        <nav class="tab-nav" id="tabNav">
-            <button class="tab-btn active" data-tab="voices" id="tabVoices">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 00-3 3v5a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-                <span>My Voices</span>
-            </button>
-            <button class="tab-btn" data-tab="synthesizer" id="tabSynthesizer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
-                <span>Synthesizer</span>
-            </button>
-            <button class="tab-btn" data-tab="pipeline" id="tabPipeline">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M9 9l3 3-3 3"/><path d="M14 15h3"/></svg>
-                <span>Pipeline</span>
-            </button>
-        </nav>
-
-        <!-- ═══════════════════════════════════════════════════ -->
-        <!-- Tab: My Voices (Voice Profiles + Recording)        -->
-        <!-- ═══════════════════════════════════════════════════ -->
-        <section class="tab-content active" id="voicesTab">
-            <div class="section-card">
-
-                <!-- ─── Create New Voice ─── -->
-                <div class="card-header">
-                    <h2>My Voice Profiles</h2>
-                    <p class="card-subtitle">Create named voice profiles, record clips, and build your dataset for cloning.</p>
-                </div>
-
-                <div class="create-voice-form" id="createVoiceForm">
-                    <div class="form-inline">
-                        <input type="text" id="newVoiceName" placeholder="Voice name (e.g., Adarsh, MyVoice)" maxlength="50" />
-                        <button class="btn btn-primary" id="btnCreateVoice">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            Create Voice
-                        </button>
-                    </div>
-                </div>
-
-                <!-- ─── Voice List ─── -->
-                <div class="voice-list" id="voiceList">
-                    <div class="empty-state">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="empty-icon"><path d="M12 2a3 3 0 00-3 3v5a3 3 0 006 0V5a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/></svg>
-                        <p>No voice profiles yet. Create one above to start recording!</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ─── Active Voice Recorder (shown when a voice is selected) ─── -->
-            <div class="section-card hidden" id="voiceRecorderPanel">
-                <div class="card-header">
-                    <div class="voice-recorder-header">
-                        <div>
-                            <h2 id="activeVoiceName">Recording for: ...</h2>
-                            <p class="card-subtitle" id="activeVoiceClipCount">0 clips recorded</p>
-                        </div>
-                        <div style="display: flex; gap: 10px;">
-                            <button class="btn btn-sm btn-accent" id="btnTrainVoice">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                                Build Model
-                            </button>
-                            <button class="btn btn-sm btn-ghost" id="btnCloseRecorder">✕ Close</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Recorder -->
-                <div class="recorder-area">
-                    <div class="waveform-visual" id="waveformVisual">
-                        <canvas id="waveformCanvas" width="600" height="120"></canvas>
-                    </div>
-                    <div class="recorder-timer" id="recorderTimer">00:00</div>
-                    <div class="recorder-controls">
-                        <button class="btn btn-record" id="btnRecord" title="Start Recording">
-                            <div class="record-icon" id="recordIcon"></div>
-                        </button>
-                    </div>
-                    <p class="recorder-hint">Click to start recording • Click again to stop & auto-transcribe</p>
-                </div>
-
-                <!-- Clips list for this voice -->
-                <div class="voice-clips-section">
-                    <h3 class="section-subtitle">Recorded Clips</h3>
-                    <div class="clips-list" id="voiceClipsList">
-                        <p class="text-muted">No clips yet. Record your first one!</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════ -->
-        <!-- Tab: Synthesizer                                    -->
-        <!-- ═══════════════════════════════════════════════════ -->
-        <section class="tab-content" id="synthesizerTab">
-            <div class="section-card">
-                <div class="card-header">
-                    <h2>Voice Synthesizer</h2>
-                    <p class="card-subtitle">Type text and generate speech using Piper TTS. Select from default voices or your trained clones.</p>
-                </div>
-
-                <div class="synth-form">
-                    <div class="form-group">
-                        <label for="synthText">Text to Speak</label>
-                        <textarea id="synthText" rows="4" placeholder="Enter text to convert to speech..." maxlength="5000"></textarea>
-                        <div class="char-count"><span id="charCount">0</span> / 5000</div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="synthLanguage">Language</label>
-                            <select id="synthLanguage">
-                                <option value="en">🇺🇸 English</option>
-                                <option value="hi">🇮🇳 Hindi</option>
-                                <option value="ml">🇮🇳 Malayalam</option>
-                                <option value="ta">🇮🇳 Tamil</option>
-                                <option value="te">🇮🇳 Telugu</option>
-                                <option value="kn">🇮🇳 Kannada</option>
-                                <option value="mr">🇮🇳 Marathi</option>
-                                <option value="bn">🇮🇳 Bengali</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="synthVoice">Voice Model</label>
-                            <select id="synthVoice">
-                                <option value="default">Default Piper Voice</option>
-                                <!-- Trained voice profiles will be added dynamically -->
-                            </select>
-                        </div>
-                    </div>
-
-                    <button class="btn btn-primary btn-generate" id="btnGenerate">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                        Generate Voice
-                    </button>
-                </div>
-
-                <!-- Generation Result -->
-                <div class="result-card hidden" id="synthResult">
-                    <div class="result-header">
-                        <span class="result-badge badge-success">Generated</span>
-                        <span class="result-filename" id="synthFilename"></span>
-                    </div>
-                    <audio id="synthAudio" controls class="audio-player"></audio>
-                    <div class="result-actions">
-                        <a class="btn btn-sm btn-accent" id="btnDownloadSynth" download>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download WAV
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════ -->
-        <!-- Tab: Pipeline                                       -->
-        <!-- ═══════════════════════════════════════════════════ -->
-        <section class="tab-content" id="pipelineTab">
-            <div class="section-card">
-                <div class="card-header">
-                    <h2>Full Pipeline</h2>
-                    <p class="card-subtitle">Record → Transcribe → Synthesize in one step. Voice-to-voice transformation.</p>
-                </div>
-
-                <div class="pipeline-steps">
-                    <div class="pipeline-step" id="pipeStep1">
-                        <div class="step-number">1</div>
-                        <div class="step-info">
-                            <h3>Record Audio</h3>
-                            <p>Speak into your microphone</p>
-                        </div>
-                        <div class="step-status">Waiting</div>
-                    </div>
-                    <div class="pipeline-connector"></div>
-                    <div class="pipeline-step" id="pipeStep2">
-                        <div class="step-number">2</div>
-                        <div class="step-info">
-                            <h3>Transcribe</h3>
-                            <p>Faster-Whisper (tiny.en/int8)</p>
-                        </div>
-                        <div class="step-status">Waiting</div>
-                    </div>
-                    <div class="pipeline-connector"></div>
-                    <div class="pipeline-step" id="pipeStep3">
-                        <div class="step-number">3</div>
-                        <div class="step-info">
-                            <h3>Synthesize</h3>
-                            <p>Piper TTS (ONNX)</p>
-                        </div>
-                        <div class="step-status">Waiting</div>
-                    </div>
-                </div>
-
-                <div class="pipeline-controls">
-                    <div class="form-group">
-                        <label for="pipeLanguage">Output Language</label>
-                        <select id="pipeLanguage">
-                            <option value="en">🇺🇸 English</option>
-                            <option value="hi">🇮🇳 Hindi</option>
-                            <option value="ml">🇮🇳 Malayalam</option>
-                            <option value="ta">🇮🇳 Tamil</option>
-                            <option value="te">🇮🇳 Telugu</option>
-                            <option value="kn">🇮🇳 Kannada</option>
-                            <option value="mr">🇮🇳 Marathi</option>
-                            <option value="bn">🇮🇳 Bengali</option>
-                        </select>
-                    </div>
-                    <button class="btn btn-primary btn-pipeline" id="btnPipeline">
-                        <div class="record-icon small" id="pipeRecordIcon"></div>
-                        Start Pipeline
-                    </button>
-                </div>
-
-                <!-- Pipeline Result -->
-                <div class="result-card hidden" id="pipelineResult">
-                    <div class="result-header">
-                        <span class="result-badge badge-success">Pipeline Complete</span>
-                    </div>
-                    <div class="pipeline-output">
-                        <div class="output-row">
-                            <span class="output-label">Transcript:</span>
-                            <span class="output-value" id="pipeTranscript"></span>
-                        </div>
-                    </div>
-                    <audio id="pipeAudio" controls class="audio-player"></audio>
-                    <div class="result-actions">
-                        <a class="btn btn-sm btn-accent" id="btnDownloadPipe" download>
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                            Download WAV
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ═══ Processing Overlay ═══ -->
-    <div class="processing-overlay hidden" id="processingOverlay">
-        <div class="processing-card">
-            <div class="processing-spinner">
-                <div class="spinner-ring"></div>
-                <div class="spinner-ring delay-1"></div>
-                <div class="spinner-ring delay-2"></div>
-            </div>
-            <h3 id="processingTitle">Processing...</h3>
-            <p id="processingMessage">This may take a moment on i3 hardware.</p>
-        </div>
+    <div class="hdr-r">
+      <div class="spill"><div class="sdot"></div><span id="sl">System Ready</span></div>
+      <button class="tbtn" onclick="toggleTheme()" title="Toggle light/dark">
+        <svg id="thico" viewBox="0 0 20 20"><path d="M10 2a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm4 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm-.464 4.95l.707.707a1 1 0 0 0 1.414-1.414l-.707-.707a1 1 0 0 0-1.414 1.414zm2.12-10.607a1 1 0 0 1 0 1.414l-.706.707a1 1 0 1 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 0zM17 11h1a1 1 0 1 1 0-2h-1a1 1 0 1 1 0 2zm-7 4a1 1 0 0 1 1 1v1a1 1 0 1 1-2 0v-1a1 1 0 0 1 1-1zM5.05 6.464A1 1 0 1 0 6.465 5.05l-.708-.707a1 1 0 0 0-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 0 1-1.414-1.414l.707-.707a1 1 0 0 1 1.414 1.414zM4 11H3a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2z"/></svg>
+      </button>
     </div>
+  </header>
 
-    <!-- ═══ Toast Container ═══ -->
-    <div class="toast-container" id="toastContainer"></div>
+  <!-- ═══ Layout: Sidebar + Content ═══ -->
+  <div class="lay">
+    <nav class="sb">
+      <div class="ni on" data-tab="vp" onclick="sw(this)">
+        <svg viewBox="0 0 20 20"><path d="M10 2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-5 8a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V19H9v-2.07A7 7 0 0 1 3 10h2z"/></svg>
+        My Voices
+      </div>
+      <div class="ni" data-tab="sp" onclick="sw(this)">
+        <svg viewBox="0 0 20 20"><path d="M18 3a1 1 0 0 0-1.196-.98l-10 2A1 1 0 0 0 6 5v9.114A4.369 4.369 0 0 0 5 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0 0 15 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"/></svg>
+        Synthesizer
+      </div>
+      <div class="ni" data-tab="pp" onclick="sw(this)">
+        <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.22l.123.489.804.804A1 1 0 0 1 13 17H7a1 1 0 0 1-.707-1.707l.804-.804L7.22 14H5a2 2 0 0 1-2-2V5z" clip-rule="evenodd"/></svg>
+        Pipeline
+      </div>
+      <div class="nsep"></div>
+      <div class="slabel">Voice Models</div>
+      <div id="sbv"><div style="font-size:11px;color:var(--t3);padding:0 9px;">Loading...</div></div>
+    </nav>
 
-    <!-- ═══ Scripts ═══ -->
-    <script src="/static/js/recorder.js"></script>
-    <script src="/static/js/ui.js"></script>
-    <script src="/static/js/app.js"></script>
+    <div class="cnt">
+
+      <!-- ═══ Panel: My Voices ═══ -->
+      <div class="pan on" id="vp">
+        <div class="ptitle">My Voices</div>
+        <div class="psub">Create profiles, record samples, and build voice models.</div>
+
+        <!-- Create New Voice -->
+        <div class="card">
+          <div class="ch"><span class="cht">New Voice Profile</span></div>
+          <div class="cb">
+            <div class="irow">
+              <input id="newVoiceName" type="text" placeholder="Voice name (e.g. Adarsh, MyVoice)..." maxlength="50"/>
+              <button class="btn b-bl" id="btnCreateVoice">
+                <svg viewBox="0 0 20 20"><path d="M10 5a1 1 0 0 1 1 1v3h3a1 1 0 1 1 0 2h-3v3a1 1 0 1 1-2 0v-3H6a1 1 0 1 1 0-2h3V6a1 1 0 0 1 1-1z"/></svg>
+                Create
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Voice Profiles List -->
+        <div class="card">
+          <div class="ch"><span class="cht">Voice Profiles</span></div>
+          <div id="voiceList">
+            <div class="empty" id="voiceEmpty">
+              <svg viewBox="0 0 20 20"><path d="M10 2a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3zm-5 8a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.93V19H9v-2.07A7 7 0 0 1 3 10h2z"/></svg>
+              <p>No voice profiles yet.</p>
+            </div>
+            <div style="padding:12px;" id="voiceItems"></div>
+          </div>
+        </div>
+
+        <!-- Recorder Panel (hidden until voice selected) -->
+        <div class="card" id="voiceRecorderPanel" style="display:none">
+          <div class="ch">
+            <div><div class="cht" id="activeVoiceName">Recording for —</div><div class="chs" id="activeVoiceClipCount">0 clips</div></div>
+            <div style="display:flex;gap:5px;">
+              <button class="btn b-gr b-sm" id="btnTrainVoice">
+                <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0 1 12 2v5h4a1 1 0 0 1 .82 1.573l-7 10A1 1 0 0 1 8 18v-5H4a1 1 0 0 1-.82-1.573l7-10a1 1 0 0 1 1.12-.38z" clip-rule="evenodd"/></svg>
+                Build Model
+              </button>
+              <button class="btn b-sm" id="btnCloseRecorder">
+                <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 0 1 1.414 0L10 8.586l4.293-4.293a1 1 0 1 1 1.414 1.414L11.414 10l4.293 4.293a1 1 0 0 1-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 0 1-1.414-1.414L8.586 10 4.293 5.707a1 1 0 0 1 0-1.414z" clip-rule="evenodd"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="reca">
+            <canvas class="wv" id="waveformCanvas"></canvas>
+            <div class="timer" id="recorderTimer">00:00</div>
+            <button class="rbtn" id="btnRecord"><div class="dot"></div></button>
+            <div class="rhint">Click to record · click again to save & auto-transcribe</div>
+          </div>
+          <div class="clh">Recorded Clips</div>
+          <div id="voiceClipsList" style="padding-bottom:10px;"><div style="font-size:11px;color:var(--t3);text-align:center;padding:12px;">No clips yet.</div></div>
+        </div>
+      </div>
+
+      <!-- ═══ Panel: Synthesizer ═══ -->
+      <div class="pan" id="sp">
+        <div class="ptitle">Synthesizer</div>
+        <div class="psub">Convert text to speech using your cloned voice models.</div>
+        <div class="card">
+          <div class="ch"><span class="cht">Generate Speech</span></div>
+          <div class="cb">
+            <div class="field">
+              <label class="lbl">Text to Speak</label>
+              <textarea id="synthText" maxlength="5000" placeholder="Enter text to synthesize..." oninput="document.getElementById('charCount').textContent=this.value.length"></textarea>
+              <div class="ctr"><span id="charCount">0</span> / 5000</div>
+            </div>
+            <div class="r2">
+              <div class="field" style="margin:0"><label class="lbl">Language</label>
+                <select id="synthLanguage">
+                  <option value="en">English</option><option value="hi">Hindi</option><option value="ml">Malayalam</option>
+                  <option value="ta">Tamil</option><option value="te">Telugu</option><option value="kn">Kannada</option>
+                  <option value="mr">Marathi</option><option value="bn">Bengali</option>
+                </select>
+              </div>
+              <div class="field" style="margin:0"><label class="lbl">Voice Model</label>
+                <select id="synthVoice"><option value="default">Default Piper Voice</option></select>
+              </div>
+            </div>
+            <div style="height:12px"></div>
+            <button class="btn b-bl fw" id="btnGenerate">
+              <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM9.555 7.168A1 1 0 0 0 8 8v4a1 1 0 0 0 1.555.832l3-2a1 1 0 0 0 0-1.664l-3-2z" clip-rule="evenodd"/></svg>
+              Generate Voice
+            </button>
+            <div id="synthResult" style="display:none">
+              <div class="rc">
+                <div class="rh"><span class="badge bg-g">Generated</span><span class="rfn" id="synthFilename">output.wav</span></div>
+                <audio controls id="synthAudio" style="width:100%;margin-bottom:8px;accent-color:var(--ac);"></audio>
+                <div class="ra"><a class="btn b-sm" id="btnDownloadSynth" download><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm3.293-7.707a1 1 0 0 1 1.414 0L9 10.586V3a1 1 0 1 1 2 0v7.586l1.293-1.293a1 1 0 1 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 0 1 0-1.414z" clip-rule="evenodd"/></svg>Download WAV</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══ Panel: Pipeline ═══ -->
+      <div class="pan" id="pp">
+        <div class="ptitle">Pipeline</div>
+        <div class="psub">Record → Transcribe → Synthesize in one automated step.</div>
+        <div class="card">
+          <div class="ch"><span class="cht">Full Pipeline</span></div>
+          <div class="cb">
+            <div class="steps">
+              <div class="step" id="pipeStep1"><div class="sn">1</div><div class="stit">Record</div><div class="sdsc">Mic input</div><div class="spx" id="pst1">Waiting</div></div>
+              <div class="conn"></div>
+              <div class="step" id="pipeStep2"><div class="sn">2</div><div class="stit">Transcribe</div><div class="sdsc">Whisper<br>tiny.en</div><div class="spx" id="pst2">Waiting</div></div>
+              <div class="conn"></div>
+              <div class="step" id="pipeStep3"><div class="sn">3</div><div class="stit">Synthesize</div><div class="sdsc">Piper TTS<br>ONNX</div><div class="spx" id="pst3">Waiting</div></div>
+            </div>
+            <div style="display:flex;gap:9px;align-items:flex-end;margin-bottom:12px;">
+              <div class="field" style="flex:0 0 160px;margin:0"><label class="lbl">Output Language</label>
+                <select id="pipeLanguage">
+                  <option value="en">English</option><option value="hi">Hindi</option><option value="ml">Malayalam</option>
+                  <option value="ta">Tamil</option><option value="te">Telugu</option><option value="kn">Kannada</option>
+                  <option value="mr">Marathi</option><option value="bn">Bengali</option>
+                </select>
+              </div>
+              <button class="btn b-bl" id="btnPipeline">
+                <svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="4" fill="currentColor"/></svg>
+                Start Pipeline
+              </button>
+            </div>
+            <div id="pipelineResult" style="display:none">
+              <div class="rc">
+                <div class="rh"><span class="badge bg-g">Pipeline Complete</span></div>
+                <div style="padding:7px 0;border-bottom:1px solid var(--bd);margin-bottom:9px;font-size:11px;color:var(--t2);">
+                  <span style="color:var(--t3);">Transcript: </span><span id="pipeTranscript">—</span>
+                </div>
+                <audio controls id="pipeAudio" style="width:100%;margin-bottom:8px;accent-color:var(--ac);"></audio>
+                <div class="ra"><a class="btn b-sm" id="btnDownloadPipe" download><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 17a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H4a1 1 0 0 1-1-1zm3.293-7.707a1 1 0 0 1 1.414 0L9 10.586V3a1 1 0 1 1 2 0v7.586l1.293-1.293a1 1 0 1 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 0 1 0-1.414z" clip-rule="evenodd"/></svg>Download WAV</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- .cnt -->
+  </div><!-- .lay -->
+
+  <!-- Toast Container -->
+  <div id="tc"></div>
+
+  <!-- Processing Overlay -->
+  <div class="proc-overlay" id="processingOverlay" style="display:none">
+    <div class="proc-card">
+      <div class="proc-spinner"></div>
+      <h3 id="processingTitle">Processing...</h3>
+      <p id="processingMessage">This may take a moment on i3 hardware.</p>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<script src="/static/js/recorder.js"></script>
+<script src="/static/js/ui.js"></script>
+<script src="/static/js/app.js"></script>
 </body>
 </html>

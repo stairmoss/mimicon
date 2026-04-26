@@ -1,137 +1,127 @@
 /**
- * ui.js — UI State Management
- * Handles tabs, toasts, processing overlay, and UI utilities.
+ * ui.js — Mimicon UI State Management
+ * Handles sidebar nav, toasts, processing overlay, and pipeline steps.
  */
 
+// ─── Theme Toggle ───────────────────────────────────────────
+let isDark = true;
+function toggleTheme() {
+    isDark = !isDark;
+    const app = document.getElementById('app');
+    app.classList.toggle('dark', isDark);
+    app.classList.toggle('light', !isDark);
+}
+
+// ─── Sidebar Navigation ────────────────────────────────────
+function sw(el) {
+    document.querySelectorAll('.ni').forEach(n => n.classList.remove('on'));
+    document.querySelectorAll('.pan').forEach(p => p.classList.remove('on'));
+    el.classList.add('on');
+    document.getElementById(el.dataset.tab).classList.add('on');
+}
+
+// ─── UI Namespace ──────────────────────────────────────────
 const UI = {
     /**
-     * Initialize tab navigation.
-     */
-    initTabs() {
-        const tabBtns = document.querySelectorAll('.tab-btn');
-        const tabContents = document.querySelectorAll('.tab-content');
-
-        tabBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const tabId = btn.dataset.tab;
-
-                // Deactivate all
-                tabBtns.forEach(b => b.classList.remove('active'));
-                tabContents.forEach(c => c.classList.remove('active'));
-
-                // Activate selected
-                btn.classList.add('active');
-                const target = document.getElementById(`${tabId}Tab`);
-                if (target) target.classList.add('active');
-            });
-        });
-    },
-
-    /**
      * Show a toast notification.
-     * @param {string} message
-     * @param {'success' | 'error' | 'info'} type
-     * @param {number} duration — ms before auto-dismiss
      */
-    toast(message, type = 'info', duration = 4000) {
-        const container = document.getElementById('toastContainer');
-        const toast = document.createElement('div');
-        toast.className = `toast toast-${type}`;
-        toast.textContent = message;
-        container.appendChild(toast);
-
-        setTimeout(() => {
-            toast.classList.add('toast-exit');
-            setTimeout(() => toast.remove(), 300);
-        }, duration);
+    toast(msg, type = 'info', duration = 4000) {
+        const ic = {
+            success: '<svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm3.707-9.293a1 1 0 0 0-1.414-1.414L9 10.586 7.707 9.293a1 1 0 0 0-1.414 1.414l2 2a1 1 0 0 0 1.414 0l4-4z" clip-rule="evenodd"/></svg>',
+            error: '<svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM8.707 7.293a1 1 0 0 0-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 1 0 1.414 1.414L10 11.414l1.293 1.293a1 1 0 0 0 1.414-1.414L11.414 10l1.293-1.293a1 1 0 0 0-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/></svg>',
+            info: '<svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0zm-1 9a1 1 0 0 1-1-1v-4a1 1 0 1 1 2 0v4a1 1 0 0 1-1 1z" clip-rule="evenodd"/></svg>'
+        };
+        const cls = { success: 'tok', error: 'ter', info: 'tinf' };
+        const el = document.createElement('div');
+        el.className = `toast ${cls[type] || 'tinf'}`;
+        el.innerHTML = (ic[type] || ic.info) + `<span>${msg}</span>`;
+        document.getElementById('tc').appendChild(el);
+        setTimeout(() => { el.classList.add('rem'); setTimeout(() => el.remove(), 250); }, duration);
     },
 
     /**
      * Show the processing overlay.
-     * @param {string} title
-     * @param {string} message
      */
     showProcessing(title = 'Processing...', message = 'This may take a moment on i3 hardware.') {
         const overlay = document.getElementById('processingOverlay');
         document.getElementById('processingTitle').textContent = title;
         document.getElementById('processingMessage').textContent = message;
-        overlay.classList.remove('hidden');
+        overlay.style.display = 'flex';
     },
 
     /**
      * Hide the processing overlay.
      */
     hideProcessing() {
-        document.getElementById('processingOverlay').classList.add('hidden');
+        document.getElementById('processingOverlay').style.display = 'none';
     },
 
     /**
-     * Show/hide an element.
+     * Show/hide an element by style.display.
      */
     show(el) {
         if (typeof el === 'string') el = document.getElementById(el);
-        if (el) el.classList.remove('hidden');
+        if (el) el.style.display = '';
     },
-
     hide(el) {
         if (typeof el === 'string') el = document.getElementById(el);
-        if (el) el.classList.add('hidden');
+        if (el) el.style.display = 'none';
     },
 
     /**
-     * Set pipeline step states.
-     * @param {number} step — 1, 2, or 3
-     * @param {'active' | 'done' | 'error' | 'waiting'} state
+     * Set pipeline step state.
      */
     setPipelineStep(step, state, statusText = null) {
         const el = document.getElementById(`pipeStep${step}`);
         if (!el) return;
+        el.classList.remove('act', 'dn', 'err');
+        const clsMap = { active: 'act', done: 'dn', error: 'err' };
+        if (clsMap[state]) el.classList.add(clsMap[state]);
 
-        // Remove all states
-        el.classList.remove('active', 'done', 'error');
-        if (state !== 'waiting') el.classList.add(state);
-
-        const statusEl = el.querySelector('.step-status');
-        if (statusEl) {
-            const labels = {
-                active: 'Processing',
-                done: 'Complete',
-                error: 'Failed',
-                waiting: 'Waiting',
-            };
-            statusEl.textContent = statusText || labels[state] || state;
+        const spx = document.getElementById(`pst${step}`);
+        if (spx) {
+            const labels = { active: 'Running...', done: 'Done', error: 'Failed', waiting: 'Waiting' };
+            spx.textContent = statusText || labels[state] || 'Waiting';
         }
     },
 
     /**
-     * Reset all pipeline steps to waiting.
+     * Reset all pipeline steps.
      */
     resetPipelineSteps() {
-        for (let i = 1; i <= 3; i++) {
-            this.setPipelineStep(i, 'waiting');
-        }
+        for (let i = 1; i <= 3; i++) this.setPipelineStep(i, 'waiting');
     },
 
     /**
-     * Draw a flat (idle) waveform on the canvas.
+     * Draw idle waveform line.
      */
     drawIdleWaveform(canvas) {
         if (!canvas) return;
         const ctx = canvas.getContext('2d');
-        const w = canvas.width;
-        const h = canvas.height;
-
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.3)';
-        ctx.fillRect(0, 0, w, h);
-
-        ctx.strokeStyle = 'rgba(136, 136, 160, 0.3)';
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'rgba(136,136,160,0.25)';
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(0, h / 2);
-        ctx.lineTo(w, h / 2);
+        ctx.moveTo(0, canvas.height / 2);
+        ctx.lineTo(canvas.width, canvas.height / 2);
         ctx.stroke();
     },
+
+    /**
+     * Update system status display.
+     */
+    setStatus(text) {
+        document.getElementById('sl').textContent = text;
+    },
+
+    /**
+     * Init tabs (no-op for sidebar, kept for compat).
+     */
+    initTabs() {}
 };
 
-// Export
 window.UI = UI;
+window.toggleTheme = toggleTheme;
+window.sw = sw;
